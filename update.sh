@@ -5,9 +5,21 @@ cd "$(dirname "$0")"
 # shellcheck disable=SC1091
 source ./compose-business.inc
 
+# 指定镜像与回退使用同一套配置和部署记录；旧入口保持兼容。
+for arg in "$@"; do
+  case "$arg" in
+    --service|--image|--archive|--rollback)
+      exec bash scripts/update-service.sh "$@"
+      ;;
+  esac
+done
+
 usage() {
   cat <<'EOF'
 用法: ./update.sh [--business <名>]... [服务名]...
+      ./update.sh --service <服务> --image <镜像> [--archive <镜像包>]
+      ./update.sh --service <服务> --rollback
+指定镜像模式需要已有 .env，详见 docs/operations/fde.md。
 
 合并片段选择须与启动时一致。
 读取 BUSINESS_EXTENSIONS；可用 --business 追加扩展。
@@ -57,15 +69,16 @@ if [[ ! -f "$env_file" ]]; then
 fi
 
 compose=(docker compose --env-file "$env_file" -f docker-compose.yml)
+paths="$(g2rain_business_yml_paths)" || exit 1
 while IFS= read -r file; do
   [[ -n "$file" ]] || continue
   compose+=(-f "$file")
-done < <(g2rain_business_yml_paths)
+done <<< "$paths"
 
 up_args=(up -d --build --force-recreate --wait)
 if ((${#services[@]} > 0)); then
   # 局部更新不带 --remove-orphans，避免误删未点名的运行中服务。
-  up_args+=("${services[@]}")
+  up_args+=(--no-deps "${services[@]}")
 else
   up_args+=(--remove-orphans)
 fi

@@ -1,5 +1,7 @@
 # 命令参考
 
+指定镜像和本地镜像包更新：`./update.sh --service g2rain-cms --image <镜像>`，可加 `--archive <文件>`；显式回退：`./update.sh --service g2rain-cms --rollback`。无需 Python、jq 或 yq。详见 [FDE 操作流程](fde.md)。
+
 ## 拉取镜像
 
 ```shell

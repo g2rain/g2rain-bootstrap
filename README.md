@@ -2,7 +2,11 @@
   <img src="https://github.com/g2rain.png" alt="G2Rain" width="180" />
 </p>
 
+CMS 等服务的频繁迭代支持指定服务、指定镜像更新与镜像回退，见 [FDE 操作流程](docs/operations/fde.md)。
+
 # g2rain-bootstrap
+
+[v1.0.0 发布说明](docs/releases/v1.0.0.md) · [变更记录](CHANGELOG.md)
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Docker Compose](https://img.shields.io/badge/deploy-Docker%20Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)

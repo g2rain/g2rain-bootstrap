@@ -6,6 +6,10 @@
 
 ## 导航
 
+- [v1.0.0 发布说明](releases/v1.0.0.md)
+
+- [CMS FDE 快速更新与回退](operations/fde.md)
+
 - [项目元数据](project.yaml)
 - [本地工程基线](architecture/local-baseline.md)
 - [架构与职责](architecture/overview.md)
